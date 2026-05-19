@@ -1,0 +1,1578 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MarineReg International – Global Ship Registry</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Barlow:wght@300;400;500;600&display=swap"
+        rel="stylesheet" />
+
+    <style>
+        :root {
+            --navy: #0a1628;
+            --deep: #0d2040;
+            --ocean: #0e4d7a;
+            --teal: #0d9488;
+            --gold: #c9922a;
+            --gold-light: #e8b84b;
+            --fog: #e8edf2;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            overflow-x: hidden;
+            width: 100%;
+        }
+
+        body {
+            font-family: 'Barlow', sans-serif;
+            background: var(--white);
+            color: #1a2535;
+            overflow-x: hidden;
+            width: 100%;
+            max-width: 100%;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* ── NAVBAR ── */
+        .navbar {
+            background: rgba(10, 22, 40, 0.97);
+            backdrop-filter: blur(12px);
+            padding: 0rem 0;
+            border-bottom: 1px solid rgba(201, 146, 42, 0.2);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 9999;
+            transition: all 0.3s;
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .brand-logo {
+            width: 42px;
+            height: 42px;
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            color: var(--navy);
+            font-weight: 900;
+            flex-shrink: 0;
+        }
+
+        .brand-text {
+            line-height: 1.1;
+        }
+
+        .brand-text .brand-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--white);
+            letter-spacing: 0.5px;
+        }
+
+        .brand-text .brand-sub {
+            font-size: 0.62rem;
+            color: var(--gold-light);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .navbar-nav .nav-link {
+            color: rgba(255, 255, 255, 0.82) !important;
+            font-size: 0.82rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            padding: 0.5rem 0.85rem !important;
+            transition: color 0.2s;
+            position: relative;
+        }
+
+        .navbar-nav .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0.85rem;
+            right: 0.85rem;
+            height: 1.5px;
+            background: var(--gold);
+            transform: scaleX(0);
+            transition: transform 0.25s;
+        }
+
+        .navbar-nav .nav-link:hover {
+            color: white !important;
+        }
+
+        .navbar-nav .nav-link:hover::after {
+            transform: scaleX(1);
+        }
+
+        .btn-verify {
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            color: var(--navy) !important;
+            font-weight: 700 !important;
+            font-size: 0.78rem !important;
+            letter-spacing: 1.2px !important;
+            padding: 0.45rem 1.1rem !important;
+            border-radius: 4px;
+            text-transform: uppercase;
+            border: none;
+            transition: opacity 0.2s, transform 0.2s;
+        }
+
+        .btn-verify:hover {
+            opacity: 0.88;
+            transform: translateY(-1px);
+        }
+
+        .navbar-toggler {
+            border-color: rgba(201, 146, 42, 0.4);
+        }
+
+        .navbar-toggler-icon {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28201,146,42,0.9%29' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+        }
+
+        /* ── HERO ── */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            background:
+                linear-gradient(160deg, rgba(10, 22, 40, 0.92) 0%, rgba(13, 64, 122, 0.75) 20%, rgba(13, 148, 136, 0.4) 100%),
+                url('https://images.unsplash.com/photo-1666915280803-628c3dc50bf1?q=80&w=869&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at 50% 50%, rgba(13, 148, 136, 0.12) 0%, transparent 65%);
+        }
+
+        /* wave bottom */
+        .hero-wave {
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            line-height: 0;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero-eyebrow {
+            font-size: 0.72rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--gold-light);
+            margin-bottom: 1rem;
+            opacity: 0;
+            animation: fadeUp 0.8s 0.3s forwards;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.4rem, 6vw, 5rem);
+            font-weight: 900;
+            color: var(--white);
+            line-height: 1.05;
+            opacity: 0;
+            animation: fadeUp 0.8s 0.5s forwards;
+            margin: 0 auto;
+        }
+
+        .hero h1 span {
+            color: var(--gold-light);
+        }
+
+        .hero-desc {
+            font-size: 1.05rem;
+            color: rgba(255, 255, 255, 0.72);
+            max-width: 700px;
+            margin: 1.2rem auto 0;
+            font-weight: 300;
+            line-height: 1.7;
+            opacity: 0;
+            animation: fadeUp 0.8s 0.7s forwards;
+        }
+
+        .hero-ctas {
+            margin-top: 2.2rem;
+            opacity: 0;
+            animation: fadeUp 0.8s 0.9s forwards;
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary-gold {
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            color: var(--navy);
+            font-weight: 700;
+            font-size: 0.85rem;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            padding: 0.85rem 2rem;
+            border-radius: 4px;
+            border: none;
+            text-decoration: none;
+            display: inline-block;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 6px 24px rgba(201, 146, 42, 0.35);
+        }
+
+        .btn-primary-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 32px rgba(201, 146, 42, 0.5);
+            color: var(--navy);
+        }
+
+        .btn-outline-white {
+            background: transparent;
+            color: var(--white);
+            font-weight: 600;
+            font-size: 0.85rem;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            padding: 0.85rem 2rem;
+            border-radius: 4px;
+            border: 1.5px solid rgba(255, 255, 255, 0.4);
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.2s;
+        }
+
+        .btn-outline-white:hover {
+            border-color: var(--gold-light);
+            color: var(--gold-light);
+        }
+
+        .hero-stats {
+            margin-top: 4rem;
+            opacity: 0;
+            animation: fadeUp 0.8s 1.1s forwards;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.4rem;
+            font-weight: 900;
+            color: var(--gold-light);
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.55);
+            margin-top: 4px;
+        }
+
+        .stat-divider {
+            width: 1px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.15);
+            align-self: stretch;
+        }
+
+        /* ── SECTION COMMON ── */
+        section {
+            padding: 90px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 4rem;
+        }
+
+        .section-tag {
+            font-size: 0.68rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--teal);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .section-title {
+            font-size: clamp(1.9rem, 4vw, 2.8rem);
+            font-weight: 700;
+            color: var(--navy);
+            line-height: 1.15;
+            margin-bottom: 1rem;
+        }
+
+        .title-line {
+            width: 52px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--gold), var(--gold-light));
+            margin: 1rem auto 1.5rem;
+            border-radius: 2px;
+        }
+
+        .section-desc {
+            font-size: 0.92rem;
+            line-height: 1.7;
+            color: #6a7a8a;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* ── SERVICES ── */
+        .services-section {
+            background: var(--fog);
+            position: relative;
+        }
+
+        .service-card {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 2.2rem 1.8rem;
+            height: 100%;
+            border: 1px solid rgba(13, 64, 122, 0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+            box-shadow: rgba(0, 0, 0, 0.4) 0px 2px 4px, rgba(0, 0, 0, 0.3) 0px 7px 13px -3px, rgba(0, 0, 0, 0.2) 0px -3px 0px inset;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--ocean), var(--teal));
+            transform: scaleX(0);
+            transition: transform 0.35s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 48px rgba(13, 64, 122, 0.12);
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .service-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, rgba(13, 64, 122, 0.1), rgba(13, 148, 136, 0.12));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            color: var(--ocean);
+            margin: 0 auto 1.2rem;
+        }
+
+        .service-card h5 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 0.7rem;
+        }
+
+        .service-card p {
+            font-size: 0.88rem;
+            color: #5a6a7a;
+            line-height: 1.65;
+        }
+
+        .btn-link-ocean {
+            color: #ffffff;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 1rem;
+            transition: gap 0.2s;
+            background: #0e4d7a;
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        .btn-link-ocean:hover {
+            gap: 10px;
+            color: #e8b84b;
+        }
+
+        /* ── ABOUT ── */
+        .about-section {
+            background: linear-gradient(135deg, #FFFFFF, #D6F0FF, #87CEFA);
+        }
+
+        .about-img-wrap {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .about-img-wrap img {
+            width: 100%;
+            height: 420px;
+            object-fit: cover;
+            border-radius: 16px;
+        }
+
+        .about-badge {
+            position: absolute;
+            bottom: 24px;
+            left: 24px;
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            color: var(--navy);
+            padding: 0.9rem 1.4rem;
+            border-radius: 10px;
+            font-weight: 700;
+        }
+
+        .about-badge .badge-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 900;
+            line-height: 1;
+        }
+
+        .about-badge .badge-text {
+            font-size: 0.72rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .feature-item {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.4rem;
+            text-align: left;
+        }
+
+        .feature-icon {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, rgba(13, 64, 122, 0.1), rgba(13, 148, 136, 0.12));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            color: var(--teal);
+            flex-shrink: 0;
+        }
+
+        .feature-text h6 {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 3px;
+        }
+
+        .feature-text p {
+            font-size: 0.84rem;
+            color: #6a7a8a;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        /* ── STEPS ── */
+        .steps-section {
+            background: var(--navy);
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .steps-section::before {
+            content: '';
+            position: absolute;
+            top: -120px;
+            right: -120px;
+            width: 480px;
+            height: 480px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(13, 148, 136, 0.12), transparent 70%);
+        }
+
+        .step-card {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 1.8rem;
+            position: relative;
+            transition: background 0.3s;
+            text-align: left;
+        }
+
+        .step-card:hover {
+            background: rgba(255, 255, 255, 0.07);
+        }
+
+        .step-num {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 900;
+            color: rgb(201 146 42);
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .step-card h6 {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 0.5rem;
+        }
+
+        .step-card p {
+            font-size: 0.82rem;
+            color: rgba(255, 255, 255, 0.5);
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        /* ── CERTIFICATE VERIFY ── */
+        .verify-section {
+            background: linear-gradient(135deg, var(--ocean) 0%, var(--teal) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .verify-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .verify-box {
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 16px;
+            padding: 2.5rem 2rem;
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        .verify-box h3 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 0.5rem;
+            text-align: center;
+        }
+
+        .verify-box p {
+            color: rgba(255, 255, 255, 0.75);
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .verify-input-group .form-control {
+            background: rgba(255, 255, 255, 0.15);
+            border: 1.5px solid rgba(255, 255, 255, 0.3);
+            color: var(--white);
+            border-radius: 8px 0 0 8px;
+            padding: 0.75rem 1rem;
+            font-size: 0.9rem;
+        }
+
+        .verify-input-group .form-control::placeholder {
+            color: rgba(255, 255, 255, 0.55);
+        }
+
+        .verify-input-group .form-control:focus {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: rgba(255, 255, 255, 0.6);
+            box-shadow: none;
+            color: var(--white);
+        }
+
+        .btn-verify-submit {
+            background: var(--gold);
+            color: var(--navy);
+            font-weight: 700;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 0 8px 8px 0;
+            transition: background 0.2s;
+            white-space: nowrap;
+        }
+
+        .btn-verify-submit:hover {
+            background: var(--gold-light);
+        }
+
+        .verify-features {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            margin-top: 1.5rem;
+            justify-content: center;
+        }
+
+        .verify-feat {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        /* ── CONTACT ── */
+        .contact-section {
+            background: linear-gradient(135deg, #F8FDFF, #CFEFFF, #6EC6FF);
+            text-align: center;
+        }
+
+        .contact-card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 2.5rem;
+            box-shadow: 0 4px 32px rgba(10, 22, 40, 0.07);
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .contact-info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1.6rem;
+            text-align: left;
+        }
+
+        .contact-info-icon {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(360deg, #1a73e8, #0d47a1);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .contact-info-text h6 {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 3px;
+        }
+
+        .contact-info-text p {
+            font-size: 0.85rem;
+            color: #6a7a8a;
+            margin: 0;
+        }
+
+        .form-label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            color: var(--navy);
+            text-align: left;
+            display: block;
+            margin-bottom: 0.4rem;
+        }
+
+        .form-control,
+        .form-select {
+            border: 1.5px solid rgba(13, 64, 122, 0.15);
+            border-radius: 8px;
+            padding: 0.65rem 0.9rem;
+            font-size: 0.88rem;
+            transition: border-color 0.2s;
+            text-align: left;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: var(--ocean);
+            box-shadow: 0 0 0 3px rgba(13, 64, 122, 0.08);
+        }
+
+        textarea.form-control {
+            min-height: 130px;
+            resize: vertical;
+        }
+
+        .btn-submit {
+            background: linear-gradient(360deg, #1a73e8, #0d47a1);
+            color: var(--white);
+            font-weight: 700;
+            font-size: 0.85rem;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            padding: 0.85rem 2.2rem;
+            border: none;
+            border-radius: 8px;
+            transition: opacity 0.2s, transform 0.2s;
+
+        }
+
+        .btn-submit:hover {
+            opacity: 0.88;
+            transform: translateY(-2px);
+            color: var(--white);
+        }
+
+        /* ── FOOTER ── */
+        footer {
+            background: var(--navy);
+            border-top: 1px solid rgba(201, 146, 42, 0.15);
+        }
+
+        .footer-logo .brand-name {
+            color: var(--white);
+            font-size: 1.2rem;
+        }
+
+        .footer-logo .brand-sub {
+            color: var(--gold-light);
+        }
+
+        .footer-desc {
+            font-size: 0.84rem;
+            color: rgba(255, 255, 255, 0.89);
+            line-height: 1.7;
+            margin-top: 1rem;
+            max-width: 260px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .footer-heading {
+            font-size: 0.72rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--gold-light);
+            font-weight: 600;
+            margin-bottom: 1.2rem;
+            text-align: center;
+        }
+
+        .footer-links {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            text-align: center;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.55rem;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.89);
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: var(--gold-light);
+        }
+
+        .footer-divider {
+            border-color: rgba(255, 255, 255, 0.08);
+            margin: 2.5rem 0 1.5rem;
+        }
+
+        .footer-bottom {
+            font-size: 0.78rem;
+            color: rgba(255, 255, 255, 0.897);
+            text-align: center;
+        }
+        /* ── CTA BANNER ── */
+        .cta-banner {
+            background: linear-gradient(135deg, var(--navy) 0%, var(--deep) 100%);
+            border-top: 1px solid rgba(201, 146, 42, 0.15);
+            border-bottom: 1px solid rgba(201, 146, 42, 0.15);
+            padding: 70px 0;
+            text-align: center;
+        }
+
+        .cta-banner h2 {
+            font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+            color: var(--white);
+            margin-bottom: 0.8rem;
+        }
+
+        .cta-banner p {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 1rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* ── SCROLL ANIMATE ── */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.6s, transform 0.6s;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: none;
+        }
+
+        /* ── KEYFRAMES ── */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(24px);
+            }
+
+            to {
+                opacity: 1;
+                transform: none;
+            }
+        }
+
+        /* ── RESPONSIVE TWEAKS ── */
+        @media (max-width: 992px) {
+            .hero-stats {
+                gap: 2rem;
+            }
+
+            .stat-number {
+                font-size: 2rem;
+            }
+
+            section {
+                padding: 70px 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                min-height: 90vh;
+                padding: 100px 0 60px;
+            }
+
+            .hero-stats {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+
+            .stat-divider {
+                display: none;
+            }
+
+            .about-img-wrap img {
+                height: 280px;
+            }
+
+            .verify-features {
+                flex-direction: column;
+                gap: 0.8rem;
+                align-items: center;
+            }
+
+            .verify-box {
+                padding: 1.8rem 1.4rem;
+            }
+
+            .contact-card {
+                padding: 1.8rem;
+            }
+
+            .contact-info-item {
+                flex-direction: column;
+                text-align: center;
+                align-items: center;
+            }
+
+            .section-header {
+                margin-bottom: 2.5rem;
+            }
+
+            .service-card {
+                padding: 1.8rem 1.4rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero-desc {
+                font-size: 0.95rem;
+            }
+
+            .section-title {
+                font-size: 1.6rem;
+            }
+
+            .stat-number {
+                font-size: 1.8rem;
+            }
+
+            .btn-primary-gold,
+            .btn-outline-white {
+                width: 100%;
+                text-align: center;
+            }
+
+            .hero-ctas {
+                flex-direction: column;
+                width: 100%;
+                max-width: 300px;
+                margin: 2.2rem auto 0;
+            }
+        }
+
+        /* Back to top */
+        #backToTop {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            color: var(--navy);
+            border: none;
+            border-radius: 50%;
+            font-size: 1.1rem;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 999;
+            box-shadow: 0 4px 16px rgba(201, 146, 42, 0.4);
+            transition: transform 0.2s;
+        }
+
+        #backToTop:hover {
+            transform: translateY(-3px);
+        }
+
+        #backToTop.show {
+            display: flex;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ══════════════ NAVBAR ══════════════ -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand" href="#home">
+                <img src="logo-new1.png" alt="" width="270px">
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse justify-content-center" id="navMenu">
+                <ul class="navbar-nav align-items-lg-center gap-lg-1">
+                    <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact Us</a></li>
+                    <li class="nav-item ms-lg-2">
+                        <a class="nav-link btn-verify" href="#certificate-verify">
+                            <i class="bi bi-patch-check me-1"></i>Verify Certificate
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ══════════════ HERO ══════════════ -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <p class="hero-eyebrow"><i class="bi bi-globe-americas me-2"></i>International Ship Registry</p>
+                <h1>Navigate the World<br>Under Our <span>Flag</span></h1>
+                <p class="hero-desc">
+                    MarineReg International offers industry-leading ship registration services, delivering speed,
+                    compliance, and maritime excellence to fleets around the globe.
+                </p>
+                <div class="hero-ctas">
+                    <a href="#services" class="btn-primary-gold">Explore Services</a>
+                    <a href="#about" class="btn-outline-white">Learn More</a>
+                </div>
+
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">24/7</div>
+                        <div class="stat-label">Expert Support</div>
+                    </div>
+                    <div class="stat-divider d-none d-sm-block"></div>
+                    <div class="stat-item">
+                        <div class="stat-number">Fast</div>
+                        <div class="stat-label">Registration</div>
+                    </div>
+                    <div class="stat-divider d-none d-sm-block"></div>
+                    <div class="stat-item">
+                        <div class="stat-number">IMO</div>
+                        <div class="stat-label">Compliant</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Wave SVG -->
+        <div class="hero-wave">
+            <svg viewBox="0 0 1440 80" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+                <path d="M0,40 C240,80 480,0 720,40 C960,80 1200,0 1440,40 L1440,80 L0,80 Z" fill="#e8edf2" />
+            </svg>
+        </div>
+    </section>
+
+    <!-- ══════════════ SERVICES ══════════════ -->
+    <section id="services" class="services-section">
+        <div class="container">
+            <div class="section-header reveal">
+                <p class="section-tag">What We Offer</p>
+                <h2 class="section-title">Comprehensive Maritime Services</h2>
+                <div class="title-line"></div>
+                <p class="section-desc">
+                    From ship registration to seafarer certification, we provide end-to-end maritime services backed by
+                    international compliance and decades of expertise.
+                </p>
+            </div>
+
+            <div class="row g-4 justify-content-center">
+                <div class="col-md-6 col-lg-4 reveal">
+                    <div class="service-card h-100">
+                        <div class="service-icon"><i class="bi bi-person-plus"></i></div>
+                        <h5>Ship Registration</h5>
+                        <p>Fast, reliable vessel registration under a respected international flag with full IMO
+                            compliance and legal documentation.</p>
+                        <a href="#" class="btn-link-ocean">Learn more <i class="bi bi-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 reveal">
+                    <div class="service-card h-100">
+                        <div class="service-icon"><i class="bi bi-person-badge"></i></div>
+                        <h5>Seafarer Certification</h5>
+                        <p>STCW-compliant certification services for seafarers, ensuring global recognition and career
+                            mobility across international waters.</p>
+                        <a href="#" class="btn-link-ocean">Learn more <i class="bi bi-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 reveal">
+                    <div class="service-card h-100">
+                        <div class="service-icon"><i class="bi bi-shield-check"></i></div>
+                        <h5>Safety & Security</h5>
+                        <p>Promoting ISM, ISPS, and MLC compliance to protect your vessels, crew, and cargo on every
+                            voyage across the globe.</p>
+                        <a href="#" class="btn-link-ocean">Learn more <i class="bi bi-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 reveal">
+                    <div class="service-card h-100">
+                        <div class="service-icon"><i class="bi bi-file-earmark-text"></i></div>
+                        <h5>Marine Documentation</h5>
+                        <p>Issuance of all statutory certificates, classification endorsements, and official ship
+                            documents with minimal turnaround.</p>
+                        <a href="#" class="btn-link-ocean">Learn more <i class="bi bi-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 reveal">
+                    <div class="service-card h-100">
+                        <div class="service-icon"><i class="bi bi-building-check"></i></div>
+                        <h5>P&I Club Support</h5>
+                        <p>Approved partnerships with leading Protection & Indemnity clubs offering comprehensive
+                            liability coverage for fleet owners.</p>
+                        <a href="#" class="btn-link-ocean">Learn more <i class="bi bi-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 reveal">
+                    <div class="service-card h-100">
+                        <div class="service-icon"><i class="bi bi-broadcast-pin"></i></div>
+                        <h5>Radio Accounting</h5>
+                        <p>Radio accounting authority services ensuring seamless communication licensing and spectrum
+                            management for registered vessels.</p>
+                        <a href="#" class="btn-link-ocean">Learn more <i class="bi bi-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════════ ABOUT ══════════════ -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <div class="row align-items-center g-5 ">
+                <div class="col-lg-5 reveal">
+                    <div class="about-img-wrap">
+                        <img src="https://plus.unsplash.com/premium_photo-1661880224695-47dc8805c4ea?q=80&w=1146&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                            alt="Maritime operations" />
+                        <div class="about-badge">
+                            <div class="badge-number">25+</div>
+                            <div class="badge-text">Years of Excellence</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-7 reveal">
+                    <p class="section-tag">Who We Are</p>
+                    <h2 class="section-title">Built on Trust, Driven by Maritime Excellence</h2>
+                    <div class="title-line"></div>
+                    <p class="text-muted mb-4" style="font-size:.92rem;line-height:1.75;">
+                        MarineReg International operates as a world-class flag state administration, committed to
+                        upholding the highest standards of maritime safety, legal compliance, and operational efficiency
+                        for shipowners and operators worldwide.
+                    </p>
+
+                    <div class="feature-item">
+                        <div class="feature-icon"><i class="bi bi-globe2"></i></div>
+                        <div class="feature-text">
+                            <h6>IMO Member State Recognition</h6>
+                            <p>Fully recognized by the International Maritime Organization, giving your vessels global
+                                legal standing and port access.</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon"><i class="bi bi-lightning-charge"></i></div>
+                        <div class="feature-text">
+                            <h6>Fast-Track Registration</h6>
+                            <p>Provisional certificates issued within 24 hours — keeping your fleet operational without
+                                unnecessary delays.</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon"><i class="bi bi-headset"></i></div>
+                        <div class="feature-text">
+                            <h6>24/7 Dedicated Support</h6>
+                            <p>Our multilingual team is available round the clock to assist with any registration,
+                                documentation, or compliance queries.</p>
+                        </div>
+                    </div>
+
+                    <a href="#contact" class="btn-primary-gold d-inline-block mt-2">Get in Touch</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════════ REGISTRATION STEPS ══════════════ -->
+    <section class="steps-section">
+        <div class="container">
+            <div class="section-header reveal">
+                <p class="section-tag" style="color:var(--gold-light);">How It Works</p>
+                <h2 class="section-title" style="color:var(--white);">Register Your Vessel in 6 Simple Steps</h2>
+                <div class="title-line"></div>
+                <p style="color:rgba(255,255,255,0.5);font-size:.9rem;line-height:1.7;max-width:650px;margin:0 auto;">
+                    Our streamlined process ensures your ship is registered efficiently and compliantly, from
+                    eligibility check to full entry in our Registry Book.
+                </p>
+            </div>
+
+            <div class="row g-3 justify-content-center">
+                <div class="col-md-6 col-lg-4 reveal">
+                    <div class="step-card">
+                        <div class="step-num">01</div>
+                        <h6>Eligibility & Name Check</h6>
+                        <p>Apply for vessel eligibility and verify name availability in our registry database.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 reveal">
+                    <div class="step-card">
+                        <div class="step-num">02</div>
+                        <h6>Ownership Validation</h6>
+                        <p>Ship ownership title is verified and validated through official documentation review.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 reveal">
+                    <div class="step-card">
+                        <div class="step-num">03</div>
+                        <h6>Document Submission</h6>
+                        <p>Submit required forms, ship documents, and registration fees via our secure portal.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 reveal">
+                    <div class="step-card">
+                        <div class="step-num">04</div>
+                        <h6>Review & Processing</h6>
+                        <p>Our expert team reviews all submitted documentation and processes your application.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 reveal">
+                    <div class="step-card">
+                        <div class="step-num">05</div>
+                        <h6>Provisional Certificates</h6>
+                        <p>Provisional registration certificates issued within 24 hours of approval, so you can sail.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 reveal">
+                    <div class="step-card">
+                        <div class="step-num">06</div>
+                        <h6>Registry Book Entry</h6>
+                        <p>Full entry to the official MarineReg Registry Book with permanent vessel records.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════════ CERTIFICATE VERIFY ══════════════ -->
+    <section id="certificate-verify" class="verify-section py-5">
+        <div class="container py-4 position-relative">
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="row align-items-center g-5">
+                        <div class="col-lg-5 reveal">
+                            <p class="section-tag"
+                                style="color:rgba(255,255,255,0.7);letter-spacing:3px;font-size:.68rem;">Instant
+                                Verification</p>
+                            <h2 class="section-title" style="color:var(--white);font-size:clamp(1.7rem,3.5vw,2.4rem);">
+                                Verify a Certificate Online</h2>
+                            <p style="color:rgba(255,255,255,0.65);font-size:.9rem;line-height:1.7;margin-top:1rem;">
+                                Instantly authenticate any certificate issued by MarineReg International using the
+                                certificate number or vessel IMO number. Trusted by port authorities and P&I clubs
+                                worldwide.
+                            </p>
+                            <div class="d-flex gap-4 mt-4 flex-wrap justify-content-center justify-content-lg-start">
+                                <div>
+                                    <div
+                                        style="font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:900;color:var(--gold-light);">
+                                        100K+</div>
+                                    <div
+                                        style="font-size:.7rem;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.45);">
+                                        Certificates Issued</div>
+                                </div>
+                                <div>
+                                    <div
+                                        style="font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:900;color:var(--gold-light);">
+                                        Real-time</div>
+                                    <div
+                                        style="font-size:.7rem;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.45);">
+                                        Database Updates</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-7 reveal">
+                            <div class="verify-box">
+                                <h3><i class="bi bi-patch-check-fill me-2"
+                                        style="color:var(--gold-light);"></i>Certificate Verification</h3>
+                                <p>Enter a certificate number, IMO number, or vessel name to verify authenticity.</p>
+
+                                <div class="mb-3">
+                                    <label class="form-label"
+                                        style="color:rgba(255,255,255,0.7);font-size:.75rem;letter-spacing:1px;">Search
+                                        By</label>
+                                    <select class="form-select"
+                                        style="background:rgba(255,255,255,0.12);border:1.5px solid rgba(255,255,255,0.25);color:#fff;border-radius:8px;">
+                                        <option value="cert">Certificate Number</option>
+                                        <option value="imo">IMO Number</option>
+                                        <option value="vessel">Vessel Name</option>
+                                    </select>
+                                </div>
+
+                                <div class="input-group verify-input-group">
+                                    <input type="text" class="form-control"
+                                        placeholder="Enter certificate or IMO number…" />
+                                    <button class="btn-verify-submit">
+                                        <i class="bi bi-search me-1"></i> Verify
+                                    </button>
+                                </div>
+
+                                <div class="verify-features">
+                                    <div class="verify-feat"><i class="bi bi-check-circle-fill"
+                                            style="color:var(--gold-light);"></i> Instant results</div>
+                                    <div class="verify-feat"><i class="bi bi-check-circle-fill"
+                                            style="color:var(--gold-light);"></i> Tamper-proof records</div>
+                                    <div class="verify-feat"><i class="bi bi-check-circle-fill"
+                                            style="color:var(--gold-light);"></i> Free to use</div>
+                                    <div class="verify-feat"><i class="bi bi-check-circle-fill"
+                                            style="color:var(--gold-light);"></i> 24/7 available</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════════ CTA BANNER ══════════════ -->
+    <section class="cta-banner reveal">
+        <div class="container">
+            <h2>Ready to Register Your Vessel?</h2>
+            <p>Join thousands of shipowners who trust MarineReg International for reliable, compliant maritime
+                registration.</p>
+            <div class="d-flex justify-content-center flex-wrap gap-3">
+                <a href="#contact" class="btn-primary-gold">Start Registration</a>
+                <a href="#certificate-verify" class="btn-outline-white">Verify a Certificate</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════════ CONTACT ══════════════ -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <div class="section-header reveal">
+                <p class="section-tag">Reach Out</p>
+                <h2 class="section-title">Get in Touch With Us</h2>
+                <div class="title-line"></div>
+                <p class="section-desc">
+                    Our team is ready to answer your questions and guide you through every step of the registration
+                    process.
+                </p>
+            </div>
+
+            <div class="row g-4 align-items-start justify-content-center">
+                <div class="col-lg-4 reveal">
+                    <div class="contact-card">
+                        <h5 class="mb-4" style="color:var(--navy);font-size:1.1rem;text-align:center;">Contact
+                            Information</h5>
+
+                        <div class="contact-info-item">
+                            <div class="contact-info-icon"><i class="bi bi-geo-alt-fill"></i></div>
+                            <div class="contact-info-text">
+                                <h6>Main Office</h6>
+                                <p>Plot 57-59 Jinja Road / Old Port Bell Road,<br>P.O. Box 7174, Kampala, Uganda</p>
+                            </div>
+                        </div>
+                        <div class="contact-info-item">
+                            <div class="contact-info-icon"><i class="bi bi-telephone-fill"></i></div>
+                            <div class="contact-info-text">
+                                <h6>Phone</h6>
+                                <p>+256 434 320111 / +256 434 320119</p>
+                            </div>
+                        </div>
+                        <div class="contact-info-item">
+                            <div class="contact-info-icon"><i class="bi bi-envelope-fill"></i></div>
+                            <div class="contact-info-text">
+                                <h6>Email</h6>
+                                <p>info@marinereg.com<br>support@marinereg.com</p>
+                            </div>
+                        </div>
+                        <div class="contact-info-item mb-0">
+                            <div class="contact-info-icon"><i class="bi bi-clock-fill"></i></div>
+                            <div class="contact-info-text">
+                                <h6>Office Hours</h6>
+                                <p>Mon – Fri: 09:00 – 18:00 UTC<br>Emergency: 24/7</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-8 reveal">
+                    <div class="contact-card">
+                        <h5 class="mb-4" style="color:var(--navy);font-size:1.1rem;text-align:center;">Send Us a Message
+                        </h5>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Full Name *</label>
+                                <input type="text" class="form-control" placeholder="John Smith" />
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Email Address *</label>
+                                <input type="email" class="form-control" placeholder="john@example.com" />
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Phone Number</label>
+                                <input type="tel" class="form-control" placeholder="+1 234 567 8900" />
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Enquiry Type</label>
+                                <select class="form-select">
+                                    <option>Ship Registration</option>
+                                    <option>Seafarer Certification</option>
+                                    <option>Certificate Verification</option>
+                                    <option>General Enquiry</option>
+                                </select>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label">Your Message *</label>
+                                <textarea class="form-control"
+                                    placeholder="Please describe your enquiry in detail…"></textarea>
+                            </div>
+                            <div class="col-12 text-center">
+                                <button class="btn-submit">
+                                    <i class="bi bi-send-fill me-2"></i>Send Message
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════════ FOOTER ══════════════ -->
+    <footer class="py-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-3 col-md-6">
+                    <div class="footer-logo navbar-brand mb-0" style="justify-content:center;">
+                        <img src="logo-new1.png" alt="" width="300px">
+                    </div>
+                    <p class="footer-desc">
+                        We operate and administer one of the world's most trusted international ship registries,
+                        powering fleets and empowering operators.
+                    </p>
+                </div>
+
+                <div class="col-lg-2 col-md-6 offset-lg-1">
+                    <p class="footer-heading">The Registry</p>
+                    <ul class="footer-links">
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#">Country Profile</a></li>
+                        <li><a href="#">Our Merits</a></li>
+                        <li><a href="#">IMO Status</a></li>
+                        <li><a href="#">Recognized Organizations</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-2 col-md-6">
+                    <p class="footer-heading">Our Services</p>
+                    <ul class="footer-links">
+                        <li><a href="#">Ship Registration</a></li>
+                        <li><a href="#">Seafarers</a></li>
+                        <li><a href="#">Safety & Security</a></li>
+                        <li><a href="#">Marine Notices</a></li>
+                        <li><a href="#">Marine Circulars</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-2 col-md-6">
+                    <p class="footer-heading">Quick Links</p>
+                    <ul class="footer-links">
+                        <li><a href="#certificate-verify">Certificate Verify</a></li>
+                        <li><a href="#">Application Forms</a></li>
+                        <li><a href="#">News & Updates</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#contact">Support</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <hr class="footer-divider" />
+
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+                <p class="footer-bottom mb-0">© 2026 MarineReg International. All Rights Reserved.</p>
+                <p class="footer-bottom mb-0">
+                    <a href="#" style="color:rgba(255, 255, 255, 0.911);text-decoration:none;">Terms & Conditions</a>
+                    <span class="mx-2">·</span>
+                    <a href="#" style="color:rgba(255, 255, 255, 0.863);text-decoration:none;">Privacy Policy</a>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top -->
+    <button id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+        <i class="bi bi-chevron-up"></i>
+    </button>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Reveal on scroll
+        const reveals = document.querySelectorAll('.reveal');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((e, i) => {
+                if (e.isIntersecting) {
+                    setTimeout(() => e.target.classList.add('visible'), i * 80);
+                    observer.unobserve(e.target);
+                }
+            });
+        }, { threshold: 0.12 });
+        reveals.forEach(el => observer.observe(el));
+
+        // Back to top button
+        const btn = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            btn.classList.toggle('show', window.scrollY > 400);
+        });
+
+        // Smooth scrolling for all nav links
+        document.querySelectorAll('a[href^="#"]').forEach(link => {
+            link.addEventListener('click', e => {
+                const target = document.querySelector(link.getAttribute('href'));
+                if (target) {
+                    e.preventDefault();
+                    // Close mobile menu if open
+                    const navCollapse = document.getElementById('navMenu');
+                    const bsCollapse = bootstrap.Collapse.getInstance(navCollapse);
+                    if (bsCollapse) bsCollapse.hide();
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
